@@ -1,0 +1,30 @@
+PLAYLISTS = [
+    {
+        "url_playlist": "https://youtube.com/playlist?list=PLIPdWI3qrWpuOUbZmEDsNFNSiV1IoJ4RU&si=yLkWJnxIMtwHCvWC",
+        "folder_name": "VIAJANDO",
+    },
+    {
+        "url_playlist": "https://youtube.com/playlist?list=PLIPdWI3qrWpue4SQENLpzKNDzoebZ4-Jp&si=nDL5a8SUFHID61KL",
+        "folder_name": "PURO ODIO",
+    },
+    {
+        "url_playlist": "https://youtube.com/playlist?list=PLIPdWI3qrWpue4SQENLpzKNDzoebZ4-Jp&si=nDL5a8SUFHID61KL",
+        "folder_name": "PURO ODIO",
+    },
+    {
+        "url_playlist": "https://youtube.com/playlist?list=PLIPdWI3qrWpvGDYqDXQNQvjVUB4OtIWNk&si=7nejOMYIQ_2TE46U",
+        "folder_name": "RELAXE",
+    },
+    {
+        "url_playlist": "https://youtube.com/playlist?list=PLIPdWI3qrWpuFyAAHrF1jdmVvVFxxeSn0&si=DvSC5EB_-_uukmz9",
+        "folder_name": "ANIMADO",
+    },
+    {
+        "url_playlist": "https://youtube.com/playlist?list=PLIPdWI3qrWpvatGI0eofIpawOYFHXpsfj&si=tCuA9D9uG3dJ1b4H",
+        "folder_name": "TRAP",
+    },
+    {
+        "url_playlist": "https://youtube.com/playlist?list=PLIPdWI3qrWpvatGI0eofIpawOYFHXpsfj&si=tCuA9D9uG3dJ1b4H",
+        "folder_name": "TRAP",
+    },
+]
