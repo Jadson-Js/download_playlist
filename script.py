@@ -51,11 +51,10 @@ def montar_comando(url_playlist: str, output_dir: str, archive_file: str) -> lis
     template_saida = os.path.join(output_dir, "%(playlist_index)s - %(title)s.%(ext)s")
 
     ja_baixados = contar_ja_baixados(archive_file)
-    playlist_start = ja_baixados + 1
 
     if ja_baixados > 0:
         print(f"  → {ja_baixados} áudio(s) já baixado(s) anteriormente nessa playlist.")
-        print(f"  → Retomando a partir do item #{playlist_start}.")
+        print("  → Itens já registrados no archive serão pulados.")
 
     comando = [
         "yt-dlp",
@@ -67,7 +66,6 @@ def montar_comando(url_playlist: str, output_dir: str, archive_file: str) -> lis
 
         # --- Retomada / bloqueio de duplicados ---
         "--download-archive", archive_file,
-        "--playlist-start", str(playlist_start),
 
         # --- Formato estável: Baixa M4A e converte para MP3 ---
         "-f", "m4a/bestaudio/best",
@@ -86,8 +84,8 @@ def montar_comando(url_playlist: str, output_dir: str, archive_file: str) -> lis
 
         # --- Anti-bloqueio / rate limiting ---
         "--sleep-requests", "1",
-        "--sleep-interval", "5",
-        "--max-sleep-interval", "15",
+        "--sleep-interval", "30",
+        "--max-sleep-interval", "60",
         "--limit-rate", "2M",
         "--retries", "10",
         "--fragment-retries", "10",
@@ -99,6 +97,7 @@ def montar_comando(url_playlist: str, output_dir: str, archive_file: str) -> lis
         "--no-overwrites",
         "--ignore-errors",
         "--no-abort-on-error",
+        "--skip-playlist-after-errors", "3",
 
         # --- Metadados Puros (Sem baixar a imagem da miniatura) ---
         "--embed-metadata",
